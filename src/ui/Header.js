@@ -1,15 +1,16 @@
 import React from "react";
-import { Container, Menu } from "semantic-ui-react";
-function Header({ children, onTitleClick }) {
+import { Menu } from "semantic-ui-react";
+import SearchForm from "../features/playlist/SearchForm";
+function Header({ onTitleClick }) {
   return (
-    <Container>
-      <Menu fixed="top" inverted>
-        <Menu.Item as="a" header onClick={onTitleClick}>
-          Spotify Playlist Data
-        </Menu.Item>
-        <Menu.Item>{children}</Menu.Item>
-      </Menu>
-    </Container>
+    <Menu fixed="top" inverted>
+      <Menu.Item as="a" header>
+        Spotify Playlist Data
+      </Menu.Item>
+      <Menu.Item>
+        <SearchForm />
+      </Menu.Item>
+    </Menu>
   );
 }
 
