@@ -1,5 +1,5 @@
 import React from "react";
-import { Container, Header, Table } from "semantic-ui-react";
+import { Container, Header, Message, Table } from "semantic-ui-react";
 import Playlist from "./Playlist";
 import PlayListTablePagination from "./PlaylistTablePagination";
 function PlayListTable({
@@ -19,14 +19,20 @@ function PlayListTable({
             <Table.HeaderCell>Track Count</Table.HeaderCell>
           </Table.Row>
         </Table.Header>
-        <Playlist playlists={playlists} onPlayListClick={onPlayListClick} />
+        <Table.Row>
+          <Table.Cell>🔎</Table.Cell>
+          <Table.Cell>👆</Table.Cell>
+          <Table.Cell>🎶</Table.Cell>
+        </Table.Row>
+        {/* <Playlist playlists={playlists} onPlayListClick={onPlayListClick} /> */}
         <Table.Footer>
-          <PlayListTablePagination
+          {/* <PlayListTablePagination
             onPageDirectionClick={onPageDirectionClick}
             pages={pages}
-          />
+          /> */}
         </Table.Footer>
       </Table>
+      <Message color="yellow">Search above for a playlist for data</Message>
     </>
   );
 }
