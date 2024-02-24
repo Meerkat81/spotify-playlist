@@ -1,6 +1,6 @@
 import React from "react";
 import { Menu } from "semantic-ui-react";
-import SearchForm from "../features/playlist/SearchForm";
+import SearchForm from "../features/searchPlaylists/SearchForm";
 function Header({ onTitleClick }) {
   return (
     <Menu fixed="top" inverted>
