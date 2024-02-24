@@ -1,13 +1,18 @@
 import React from "react";
 import { Input } from "semantic-ui-react";
+import { useSearchPlaylists } from "./useSearchPlaylists";
+function SearchForm() {
+  const { isLoading, playlists, setTerm } = useSearchPlaylists();
+  function handleSearch(value) {
+    setTerm(value);
+  }
 
-function SearchForm({ query, setQuery }) {
   return (
     <Input
       name="term"
       placeholder="Search an Artist"
       onChange={(e) => {
-        setQuery(e.target.value);
+        handleSearch(e.target.value);
       }}
     />
   );
