@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { Grid, Container } from "semantic-ui-react";
-import SearchForm from "../features/playlist/SearchForm";
+import SearchForm from "../features/searchPlaylists/SearchForm";
 import PlayListTable from "../features/playlist/PlayListTable";
 import DetailsPlaceholder from "./DetailsPlaceholder";
 import {
