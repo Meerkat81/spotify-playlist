@@ -12,6 +12,7 @@ export function useSearchPlaylists() {
   } = useQuery({
     queryKey: ["playlists", term],
     queryFn: () => getPlaylistApi(term),
+    enabled: term ? true : false,
   });
-  return { isLoading, error, playlists, setTerm };
+  return { isLoading, error, playlists, setTerm, term };
 }

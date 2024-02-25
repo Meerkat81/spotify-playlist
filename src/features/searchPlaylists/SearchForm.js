@@ -2,7 +2,8 @@ import React from "react";
 import { Input } from "semantic-ui-react";
 import { useSearchPlaylists } from "./useSearchPlaylists";
 function SearchForm() {
-  const { isLoading, playlists, setTerm } = useSearchPlaylists();
+  const { isLoading, setTerm } = useSearchPlaylists();
+  console.log("sf", isLoading);
   function handleSearch(value) {
     setTerm(value);
   }
