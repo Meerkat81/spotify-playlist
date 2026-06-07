@@ -39,6 +39,11 @@ function PlaylistRow({ playlist, selected, onPlayListClick, rowHeight }) {
         )}
       </Table.Cell>
       <Table.Cell>{playlist.tracks?.total ?? 0}</Table.Cell>
+      <Table.Cell>
+        {typeof playlist.avgPopularity === "number"
+          ? playlist.avgPopularity
+          : "—"}
+      </Table.Cell>
     </Table.Row>
   );
 }

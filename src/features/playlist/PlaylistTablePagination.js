@@ -8,7 +8,7 @@ function PlayListTablePagination({ activePage, totalPages, onPageChange }) {
 
   return (
     <Table.Row>
-      <Table.HeaderCell colSpan="3" textAlign="right">
+      <Table.HeaderCell colSpan="4" textAlign="right">
         <div
           style={{ display: "inline-flex", alignItems: "center", gap: "0.75em" }}
         >

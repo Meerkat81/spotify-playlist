@@ -59,12 +59,13 @@ function PlayListTable({
         )}
 
         {items.length > 0 && (
-          <Table fixed columns={3} celled compact selectable textAlign="left">
+          <Table fixed columns={4} celled compact selectable textAlign="left">
             <Table.Header>
               <Table.Row>
                 <Table.HeaderCell width={2}>Cover</Table.HeaderCell>
                 <Table.HeaderCell>Playlist</Table.HeaderCell>
-                <Table.HeaderCell width={3}>Tracks</Table.HeaderCell>
+                <Table.HeaderCell width={2}>Tracks</Table.HeaderCell>
+                <Table.HeaderCell width={3}>Avg. Popularity</Table.HeaderCell>
               </Table.Row>
             </Table.Header>
             <Table.Body>
@@ -83,6 +84,7 @@ function PlayListTable({
                   style={{ height: ROW_HEIGHT }}
                   aria-hidden="true"
                 >
+                  <Table.Cell />
                   <Table.Cell />
                   <Table.Cell />
                   <Table.Cell />

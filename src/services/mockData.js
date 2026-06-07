@@ -350,13 +350,19 @@ function matches(playlist, q) {
 }
 
 // Search results don't carry full track lists — just the count, like Spotify.
+// avgPopularity is a demo-only extra so the results list can show it per playlist.
 function toSearchItem(playlist) {
+  const avgPopularity = Math.round(
+    playlist.tracks.reduce((sum, t) => sum + t.popularity, 0) /
+      playlist.tracks.length
+  );
   return {
     id: playlist.id,
     name: playlist.name,
     owner: playlist.owner,
     images: playlist.images,
     tracks: { total: playlist.tracks.length },
+    avgPopularity,
   };
 }
 
