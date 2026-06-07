@@ -1,88 +1,37 @@
-let authorization = {
-  expiresTime: null,
-  accessToken: null,
-  expired: () => authorization.expiresTime < Date.now(),
-};
+// Talks to our own Netlify Functions (/api/*), not to Spotify directly. The
+// Spotify client id/secret and access token live entirely server-side, so nothing
+// sensitive is bundled into the browser. Function signatures are unchanged so the
+// React Query hooks that consume them need no edits.
 
-const CLIENT_ID = process.env.REACT_APP_SPOTIFY_CLIENT_ID;
-const CLIENT_SECRET = process.env.REACT_APP_SPOTIFY_CLIENT_SECRET;
-
-const secretHash = new Buffer.from(CLIENT_ID + ":" + CLIENT_SECRET).toString(
-  "base64"
-);
-let secret = "Basic " + secretHash;
-
-async function postData(url = "", data = {}) {
-  // Default options are marked with *
-  let request = {
-    method: data.method || "POST", // *GET, POST, PUT, DELETE, etc.
-    mode: "cors", // no-cors, *cors, same-origin
-    cache: "no-cache", // *default, no-cache, reload, force-cache, only-if-cached
-    credentials: "same-origin", // include, *same-origin, omit
-    headers: {
-      //'Content-Type': 'application/json',
-      "Content-Type": "application/x-www-form-urlencoded",
-      Authorization: data.auth || secret,
-    },
-    redirect: "follow", // manual, *follow, error
-    referrerPolicy: "no-referrer", // no-referrer, *no-referrer-when-downgrade, origin, origin-when-cross-origin, same-origin, strict-origin, strict-origin-when-cross-origin, unsafe-url
-    body: new URLSearchParams(data), // body data type must match "Content-Type" header
-  };
-  if (data.method === "GET") delete request.body;
+async function getJson(url) {
   try {
-    const res = await fetch(url, request);
+    const res = await fetch(url);
     if (!res.ok) throw Error("Something went wrong");
     return res.json();
   } catch (err) {
     return { err };
-  } // parses JSON response into native JavaScript objects
-}
-
-async function getAccessToken() {
-  if (!authorization.expired()) return authorization.accessToken;
-  let res = await postData("https://accounts.spotify.com/api/token", {
-    grant_type: "client_credentials",
-  });
-  if (res.access_token) {
-    authorization.accessToken = res.access_token;
-    authorization.expiresTime = Date.now() + 1 * 60 * 60 * 1000;
   }
-  return;
 }
 
 async function playListTablePagination(number, query) {
   const offset = number * 10;
-  await getAccessToken();
-  const header = "Bearer " + authorization.accessToken;
-  let data = await postData(
-    `https://api.spotify.com/v1/search?query=${query}&type=playlist&locale=en-US%2Cen&offset=${offset}&limit=10`,
-    { auth: header, method: "GET" }
-  );
+  const params = new URLSearchParams({ q: query, offset, limit: 10 });
+  const data = await getJson(`/api/search?${params.toString()}`);
   if (data.err) return data.err;
-
   return data;
 }
-async function playListSearch(term) {
-  await getAccessToken();
-  const header = "Bearer " + authorization.accessToken;
-  let data = await postData(
-    `https://api.spotify.com/v1/search?q=${term}&type=playlist&offset=10&limit=10`,
-    { auth: header, method: "GET" }
-  );
-  if (data.err) return data.err;
 
+async function playListSearch(term) {
+  const params = new URLSearchParams({ q: term, offset: 10, limit: 10 });
+  const data = await getJson(`/api/search?${params.toString()}`);
+  if (data.err) return data.err;
   return data;
 }
 
 async function getPlayListDetails(id) {
-  await getAccessToken();
-  const header = "Bearer " + authorization.accessToken;
-  let data = await postData(
-    `https://api.spotify.com/v1/playlists/${id}/tracks?limit=100&fields=items(track.popularity,track(name,album(release_date,name, artists)))`,
-    { auth: header, method: "GET" }
-  );
+  const params = new URLSearchParams({ id });
+  const data = await getJson(`/api/playlist-tracks?${params.toString()}`);
   if (data.err) return data.err;
-
   return data;
 }
 
