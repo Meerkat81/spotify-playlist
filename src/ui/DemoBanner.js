@@ -8,6 +8,7 @@ function DemoBanner() {
 
   return (
     <Message
+      className="demo-banner-shake"
       info
       icon="info circle"
       onDismiss={() => setVisible(false)}
