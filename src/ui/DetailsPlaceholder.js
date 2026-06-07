@@ -1,12 +1,12 @@
 import React from "react";
 import { Segment, Header, Icon } from "semantic-ui-react";
 
-function DetailsPlaceholder({ isLoading, icon, text }) {
+function DetailsPlaceholder({ isLoading, icon = "info circle", text }) {
   return (
-    <Segment placeholder loading={isLoading}>
+    <Segment placeholder loading={isLoading} textAlign="center">
       <Header icon>
-        <Icon name={icon} circular />
-        <span style={{ color: "green" }}>{text}</span>
+        <Icon name={icon} />
+        {text}
       </Header>
     </Segment>
   );

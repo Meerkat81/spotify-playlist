@@ -4,6 +4,15 @@ A simple react page that queries spotify for a playlist and shows data about the
 
 Hosted [Here](https://spotify-playlist-fun.netlify.app/).
 
+## Demo mode
+
+Spotify retired its free API tier, so the app ships in **demo mode**: it runs on a
+built-in sample catalog of real playlists ([`src/services/mockData.js`](src/services/mockData.js))
+and needs no Spotify key. A banner explains this in the UI, and suggested search
+terms (The Beatles, Daft Punk, Taylor Swift, Kendrick Lamar, Radiohead, …) let you
+explore the charts. To go live with real Spotify data, follow **Host Locally** below
+and set `DEMO_MODE = false` in [`src/services/spotifyApi.js`](src/services/spotifyApi.js).
+
 ## Architecture
 
 The Spotify credentials are **never** sent to the browser. The React app calls our

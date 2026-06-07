@@ -1,14 +1,21 @@
 import React from "react";
 import { Table, Pagination } from "semantic-ui-react";
-function PlayListTablePagination({ pages, onPageDirectionClick }) {
-  const numberOfPages = Math.ceil(pages.total / pages.limit);
+
+function PlayListTablePagination({ activePage, totalPages, onPageChange }) {
+  if (totalPages <= 1) return null;
+
   return (
     <Table.Row>
-      <Table.HeaderCell colSpan="3">
+      <Table.HeaderCell colSpan="3" textAlign="right">
         <Pagination
-          totalPages={numberOfPages}
-          siblingRange={2}
-          onPageChange={(e, d) => onPageDirectionClick(d)}
+          activePage={activePage}
+          totalPages={totalPages}
+          siblingRange={1}
+          boundaryRange={0}
+          ellipsisItem={null}
+          firstItem={null}
+          lastItem={null}
+          onPageChange={(e, d) => onPageChange(d.activePage)}
         />
       </Table.HeaderCell>
     </Table.Row>

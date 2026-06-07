@@ -1,18 +1,20 @@
 import { useQuery } from "@tanstack/react-query";
-import { playListSearch as getPlaylistApi } from "../../services/spotifyApi";
-import { useState } from "react";
+import { searchPlaylists } from "../../services/spotifyApi";
 
-export function useSearchPlaylists() {
-  const [term, setTerm] = useState("");
+export const MIN_SEARCH_LENGTH = 3;
 
-  const {
-    isLoading,
-    data: playlists,
-    error,
-  } = useQuery({
-    queryKey: ["playlists", term],
-    queryFn: () => getPlaylistApi(term),
-    enabled: term ? true : false,
+// Single source of truth for playlist search, keyed on the (debounced) term and
+// page. keepPreviousData avoids a flash of empty table while paging.
+export function useSearchPlaylists(term, page = 0) {
+  const trimmed = term.trim();
+  const enabled = trimmed.length >= MIN_SEARCH_LENGTH;
+
+  const query = useQuery({
+    queryKey: ["playlists", trimmed, page],
+    queryFn: () => searchPlaylists(trimmed, page),
+    enabled,
+    keepPreviousData: true,
   });
-  return { isLoading, error, playlists, setTerm, term };
+
+  return { ...query, enabled };
 }

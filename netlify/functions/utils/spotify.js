@@ -39,13 +39,25 @@ async function getAccessToken() {
   return authorization.accessToken;
 }
 
-// GET an api.spotify.com path (e.g. "/search?q=..."), returning parsed JSON.
+// GET an api.spotify.com path (e.g. "/search?q=..."). Spotify sometimes returns a
+// plain-text error body (e.g. a 403), so parse defensively and propagate the real
+// status and message rather than throwing an opaque JSON parse error.
 async function spotifyGet(path) {
   const token = await getAccessToken();
   const res = await fetch(`https://api.spotify.com/v1${path}`, {
     headers: { Authorization: `Bearer ${token}` },
   });
-  const body = await res.json();
+  const text = await res.text();
+  let body;
+  try {
+    body = text ? JSON.parse(text) : {};
+  } catch {
+    body = { error: text || `Spotify request failed (${res.status})` };
+  }
+  // Normalize Spotify's nested error object to a flat string for the client.
+  if (!res.ok && body && body.error && typeof body.error === "object") {
+    body = { error: body.error.message || `Spotify request failed (${res.status})` };
+  }
   return { status: res.status, body };
 }
 

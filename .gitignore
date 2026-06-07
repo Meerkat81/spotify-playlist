@@ -27,3 +27,6 @@ yarn-error.log*
 src/modules/test.js
 src/util/SpotifyAPoldI.js
 src/modules/terminal.js
+
+# Local Netlify folder
+.netlify

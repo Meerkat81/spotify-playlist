@@ -1,20 +1,27 @@
 import React from "react";
 import { Input } from "semantic-ui-react";
-import { useSearchPlaylists } from "./useSearchPlaylists";
+import { useSearch } from "../../contexts/SearchContext";
+
 function SearchForm() {
-  const { isLoading, setTerm } = useSearchPlaylists();
-  console.log("sf", isLoading);
-  function handleSearch(value) {
-    setTerm(value);
-  }
+  const { term, setTerm } = useSearch();
 
   return (
     <Input
-      name="term"
-      placeholder="Search an Artist"
-      onChange={(e) => {
-        handleSearch(e.target.value);
-      }}
+      icon="search"
+      iconPosition="left"
+      value={term}
+      aria-label="Search for an artist"
+      placeholder="Search an artist…"
+      onChange={(e) => setTerm(e.target.value)}
+      action={
+        term
+          ? {
+              icon: "close",
+              "aria-label": "Clear search",
+              onClick: () => setTerm(""),
+            }
+          : undefined
+      }
     />
   );
 }

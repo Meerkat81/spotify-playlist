@@ -1,15 +1,27 @@
 import React from "react";
-import { Menu } from "semantic-ui-react";
+import { Menu, Container, Icon } from "semantic-ui-react";
 import SearchForm from "../features/searchPlaylists/SearchForm";
-function Header({ children }) {
+import { useSearch } from "../contexts/SearchContext";
+
+function Header() {
+  const { setTerm } = useSearch();
+
   return (
-    <Menu fixed="top" inverted>
-      <Menu.Item as="a" header>
-        Spotify Playlist Data
-      </Menu.Item>
-      <Menu.Item>
-        <SearchForm />
-      </Menu.Item>
+    <Menu inverted size="large" stackable style={{ borderRadius: 0, margin: 0 }}>
+      <Container>
+        <Menu.Item
+          as="a"
+          header
+          onClick={() => setTerm("")}
+          aria-label="Reset search"
+        >
+          <Icon name="spotify" color="green" />
+          Spotify Playlist Data
+        </Menu.Item>
+        <Menu.Item>
+          <SearchForm />
+        </Menu.Item>
+      </Container>
     </Menu>
   );
 }

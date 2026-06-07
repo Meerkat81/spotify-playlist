@@ -1,38 +1,41 @@
-// Talks to our own Netlify Functions (/api/*), not to Spotify directly. The
-// Spotify client id/secret and access token live entirely server-side, so nothing
-// sensitive is bundled into the browser. Function signatures are unchanged so the
-// React Query hooks that consume them need no edits.
+// Talks to our own Netlify Functions (/api/*), not to Spotify directly, so the
+// Spotify client id/secret and access token stay server-side. Throws on failure
+// so React Query can surface a real error state.
+
+// Spotify retired its free API tier, so the app ships in demo mode backed by the
+// built-in sample catalog. To go live: set the keys, deploy, and flip this to false.
+import { mockSearch, mockDetails } from "./mockData";
+
+const DEMO_MODE = true;
 
 async function getJson(url) {
-  try {
-    const res = await fetch(url);
-    if (!res.ok) throw Error("Something went wrong");
-    return res.json();
-  } catch (err) {
-    return { err };
+  const res = await fetch(url);
+  if (!res.ok) {
+    let message = "Something went wrong talking to Spotify";
+    try {
+      const body = await res.json();
+      if (body && body.error) message = body.error;
+    } catch {
+      // response had no JSON body; keep the default message
+    }
+    throw new Error(message);
   }
+  return res.json();
 }
 
-async function playListTablePagination(number, query) {
-  const offset = number * 10;
-  const params = new URLSearchParams({ q: query, offset, limit: 10 });
-  const data = await getJson(`/api/search?${params.toString()}`);
-  if (data.err) return data.err;
-  return data;
+// page is zero-based; Spotify is paged by offset.
+export function searchPlaylists(term, page = 0) {
+  if (DEMO_MODE) return mockSearch(term, page);
+  const params = new URLSearchParams({
+    q: term,
+    offset: page * 10,
+    limit: 10,
+  });
+  return getJson(`/api/search?${params.toString()}`);
 }
 
-async function playListSearch(term) {
-  const params = new URLSearchParams({ q: term, offset: 10, limit: 10 });
-  const data = await getJson(`/api/search?${params.toString()}`);
-  if (data.err) return data.err;
-  return data;
-}
-
-async function getPlayListDetails(id) {
+export function getPlayListDetails(id) {
+  if (DEMO_MODE) return mockDetails(id);
   const params = new URLSearchParams({ id });
-  const data = await getJson(`/api/playlist-tracks?${params.toString()}`);
-  if (data.err) return data.err;
-  return data;
+  return getJson(`/api/playlist-tracks?${params.toString()}`);
 }
-
-export { playListSearch, playListTablePagination, getPlayListDetails };
