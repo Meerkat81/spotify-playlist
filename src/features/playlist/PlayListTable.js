@@ -9,6 +9,9 @@ import { MIN_SEARCH_LENGTH } from "../searchPlaylists/useSearchPlaylists";
 // Spotify's search API only pages results up to offset ~1000.
 const MAX_PAGES = 100;
 
+// Uniform row height so padded (filler) rows match real ones exactly.
+const ROW_HEIGHT = "3.4em";
+
 function PlayListTable({
   playlists,
   isFetching,
@@ -22,9 +25,13 @@ function PlayListTable({
   onPlayListClick,
 }) {
   const items = (playlists?.items || []).filter(Boolean);
+  const limit = playlists?.limit || 10;
   const totalPages = playlists?.total
     ? Math.min(Math.ceil(playlists.total / playlists.limit), MAX_PAGES)
     : 0;
+  // When paginating, pad short pages (e.g. the last one) up to a full page so the
+  // table — and the overall page height — stays constant as you click through.
+  const fillerCount = totalPages > 1 ? Math.max(0, limit - items.length) : 0;
 
   return (
     <>
@@ -65,9 +72,21 @@ function PlayListTable({
                 <PlaylistRow
                   key={playlist.id}
                   playlist={playlist}
+                  rowHeight={ROW_HEIGHT}
                   selected={playlist.id === selectedId}
                   onPlayListClick={onPlayListClick}
                 />
+              ))}
+              {Array.from({ length: fillerCount }).map((_, i) => (
+                <Table.Row
+                  key={`filler-${i}`}
+                  style={{ height: ROW_HEIGHT }}
+                  aria-hidden="true"
+                >
+                  <Table.Cell />
+                  <Table.Cell />
+                  <Table.Cell />
+                </Table.Row>
               ))}
             </Table.Body>
             <Table.Footer>

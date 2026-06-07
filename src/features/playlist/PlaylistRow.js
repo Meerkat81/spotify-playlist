@@ -1,7 +1,7 @@
 import React from "react";
 import { Table, Image } from "semantic-ui-react";
 
-function PlaylistRow({ playlist, selected, onPlayListClick }) {
+function PlaylistRow({ playlist, selected, onPlayListClick, rowHeight }) {
   const image = playlist.images?.[0]?.url;
   const owner = playlist.owner?.display_name;
   const select = () => onPlayListClick(playlist);
@@ -19,11 +19,15 @@ function PlaylistRow({ playlist, selected, onPlayListClick }) {
       tabIndex={0}
       role="button"
       aria-pressed={selected}
-      style={{ cursor: "pointer" }}
+      style={{ cursor: "pointer", height: rowHeight }}
     >
       <Table.Cell>
         {image ? (
-          <Image size="tiny" src={image} alt={`${playlist.name} cover`} />
+          <Image
+            src={image}
+            alt={`${playlist.name} cover`}
+            style={{ width: 36, height: 36, objectFit: "cover", borderRadius: 4 }}
+          />
         ) : null}
       </Table.Cell>
       <Table.Cell>
